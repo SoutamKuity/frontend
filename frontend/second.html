@@ -1,0 +1,23 @@
+<form id="form">
+  <input name="color" placeholder="Partner's Favorite Color" required>
+  <input name="food" placeholder="Partner's Favorite Food" required>
+  <input name="date" placeholder="Partner's Dream Date" required>
+  <button>Submit</button>
+</form>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  const answers = Object.fromEntries(new FormData(e.target));
+
+  await fetch(`http://localhost:5000/second/${id}`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ answers })
+  });
+
+  location.href = `result.html?id=${id}`;
+};
+</script>

@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Love Scan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="heart">💘</div>
+  <h1>Love Scan</h1>
+  <p class="subtitle">Anyone can scan first</p>
+  <div id="qrcode"></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script>
+fetch("http://localhost:5000/start", { method: "POST" })
+  .then(res => res.json())
+  .then(data => {
+    const baseUrl = window.location.origin;
+    const qrUrl = `${baseUrl}/frontend/girl.html?id=${data.sessionId}`;
+
+    new QRCode(document.getElementById("qrcode"), {
+      text: qrUrl,
+      width: 200,
+      height: 200
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<form id="form">
+  <input name="color" placeholder="Favorite Color" required>
+  <input name="food" placeholder="Favorite Food" required>
+  <input name="date" placeholder="Dream Date" required>
+  <button>Submit</button>
+</form>
+
+<div id="qrcode"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
+const role = params.get("role");
+
+document.getElementById("form").onsubmit = async e => {
+  e.preventDefault();
+  const answers = Object.fromEntries(new FormData(e.target));
+
+  await fetch(`http://localhost:5000/first/${id}`, {
+    method: "POST",
+    headers: {"Content-Type":"application/json"},
+    body: JSON.stringify({ role, answers })
+  });
+
+  new QRCode(document.getElementById("qrcode"), {
+    text: `second.html?id=${id}`,
+    width: 200,
+    height: 200
+  });
+};
+</script>

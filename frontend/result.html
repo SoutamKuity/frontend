@@ -1,0 +1,13 @@
+<h1>❤️ Love Result</h1>
+<h2 id="score">Loading...</h2>
+
+<script>
+const id = new URLSearchParams(location.search).get("id");
+
+fetch(`http://localhost:5000/result/${id}`)
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("score").innerText = data.score + "%";
+  });
+</script>
+
